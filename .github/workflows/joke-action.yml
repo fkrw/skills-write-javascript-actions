@@ -18,7 +18,10 @@ jobs:
       - name: Get Joke
         id: get-joke
         uses: ./
+      - name: Debug Output
+        run: echo "The joke is: '${{ steps.get-joke.outputs.joke }}'"
       - name: Create comment
+        if: steps.get-joke.outputs.joke != ''
         uses: peter-evans/create-or-update-comment@v5
         with:
          issue-number: ${{ github.event.issue.number }}
